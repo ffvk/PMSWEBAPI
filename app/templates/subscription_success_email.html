@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Subscription Confirmed</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f2f2;
+            margin: 0;
+            padding: 0;
+        }
+
+        .email-container {
+            max-width: 600px;
+            margin: 30px auto;
+            background-color: #ffffff;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .email-header {
+            background-color: #ffffff;
+            padding: 20px 30px;
+            text-align: center;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .email-header img {
+            max-width: 180px;
+            height: auto;
+        }
+
+        .email-body {
+            padding: 30px;
+            color: #333333;
+        }
+
+        .email-body h2 {
+            color: #4a4a4a;
+        }
+
+        .email-body p,
+        .email-body li {
+            font-size: 16px;
+            line-height: 1.6;
+        }
+
+        .email-footer {
+            background-color: #f0f0f0;
+            text-align: center;
+            padding: 15px;
+            font-size: 13px;
+            color: #888888;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="email-container">
+        <!-- Header -->
+        <div class="email-header">
+            <!-- <img src="https://princetonmedicalsystems.com/new/wp-content/uploads/2024/10/Logo-PNG.png"
+                alt="Company Logo" /> -->
+            <img src="{{EMAIL_LOGO_URL}}" alt="Company Logo" />
+        </div>
+
+        <!-- Body -->
+        <div class="email-body">
+            <h2>Hi {{ user_name }},</h2>
+            <p>Thank you for subscribing to <strong>{{ plan_name }}</strong>!</p>
+            <p>Your payment of <strong>{{ amount_paid }}</strong> was successful.</p>
+
+            <ul>
+                <li><strong>Start Date:</strong> {{ start_date }}</li>
+                <li><strong>Expiry Date:</strong> {{ expiry_date }}</li>
+            </ul>
+
+            <p>We're excited to have you with us. Enjoy your benefits!</p>
+            <p style="font-size: 14px; color: #888;">
+                If you have any questions, feel free to contact our support team.
+            </p>
+        </div>
+
+        <!-- Footer -->
+        <div class="email-footer">
+            &copy; {{ current_year }} PMS. All rights reserved.<br />
+            123 Business Road, Bengaluru, India
+        </div>
+    </div>
+</body>
+
+</html>

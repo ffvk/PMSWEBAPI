@@ -1,0 +1,49 @@
+# FastAPI Backend Deployment
+trigger:
+- develop
+
+pool:
+  vmImage: 'ubuntu-latest'
+
+variables:
+  pythonVersion: '3.13'
+
+steps:
+- task: UsePythonVersion@0
+  inputs:
+    versionSpec: '$(pythonVersion)'
+    addToPath: true
+  displayName: 'Use Python $(pythonVersion)'
+
+- script: |
+    python -m venv antenv
+    source env/bin/activate
+    pip install --upgrade pip
+    pip install -r requirements.txt
+  displayName: 'Install Python dependencies'
+
+- script: |
+    echo "##vso[task.setvariable variable=ENVIRONMENT]staging"
+  displayName: 'Set environment to staging'
+
+- task: ArchiveFiles@2
+  inputs:
+    rootFolderOrFile: '.'  # Root of your FastAPI backend code
+    includeRootFolder: false
+    archiveType: 'zip'
+    archiveFile: '$(Build.ArtifactStagingDirectory)/fastapi-backend.zip'
+    replaceExistingArchive: true
+  displayName: 'Archive FastAPI app'
+
+- publish: $(Build.ArtifactStagingDirectory)/fastapi-backend.zip
+  artifact: drop
+  displayName: 'Publish FastAPI Artifact'
+
+- task: AzureWebApp@1
+  inputs:
+    azureSubscription: '889d37ec-3a63-4171-a3b0-7b623e39a343'
+    appName: 'pmswebapi-staging'
+    package: '$(Build.ArtifactStagingDirectory)/fastapi-backend.zip'
+    deploymentMethod: 'zipDeploy'
+    startupCommand: 'ENVIRONMENT=staging uvicorn app.main:app --host 0.0.0.0 --port $PORT'
+  displayName: 'Deploy FastAPI to Azure App Service'

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Subscription Expired</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #e16b6b;
+            margin: 0;
+            padding: 0;
+        }
+
+        .email-container {
+            max-width: 600px;
+            margin: 30px auto;
+            background-color: #ffffff;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .email-header {
+            background-color: #ffffff;
+            padding: 20px 30px;
+            border-bottom: 1px solid #e0e0e0;
+            text-align: center;
+        }
+
+        .email-header img {
+            max-width: 180px;
+            height: auto;
+        }
+
+        .email-body {
+            padding: 30px;
+            color: #333333;
+        }
+
+        .email-body p {
+            font-size: 16px;
+            line-height: 1.6;
+        }
+
+        .renew-button {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 12px 20px;
+            background-color: #4a90e2;
+            color: #ffffff;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+
+        .renew-button:hover {
+            background-color: #3b78c4;
+        }
+
+        .email-footer {
+            background-color: #f0f0f0;
+            text-align: center;
+            padding: 15px;
+            font-size: 13px;
+            color: #888888;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="email-container">
+        <!-- Header with Logo -->
+        <div class="email-header">
+            <!-- <img src="https://princetonmedicalsystems.com/new/wp-content/uploads/2024/10/Logo-PNG.png"
+                alt="Company Logo" /> -->
+
+            <img src="{{EMAIL_LOGO_URL}}" alt="Company Logo" />
+        </div>
+
+        <!-- Body -->
+        <div class="email-body">
+            <h2> <b>Hello {{ user_name }}!</b></h2>
+            <p>Your subscription to the <strong>{{ subscription_plan }}</strong> has expired on <strong>{{
+                    expiry_date}}</strong>.</p>
+            <p>Please renew your subscription to continue enjoying our services.</p>
+            <!-- <a href="{{ renew_link }}" class="renew-button">Renew Now</a> -->
+        </div>
+
+        <!-- Footer -->
+        <div class="email-footer">
+            &copy; {{ current_year }} PMS. All rights reserved.<br />
+            123 Business Road, Bengaluru, India
+        </div>
+    </div>
+</body>
+
+</html>

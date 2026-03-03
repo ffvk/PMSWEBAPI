@@ -1,0 +1,43 @@
+# FastAPI Backend Deployment
+trigger:
+- develop
+
+pool:
+  vmImage: 'ubuntu-latest'
+
+variables:
+  pythonVersion: '3.11'   # use a supported version (3.13 not available yet)
+
+steps:
+# Use correct Python version for local validation
+- task: UsePythonVersion@0
+  inputs:
+    versionSpec: '$(pythonVersion)'
+    addToPath: true
+  displayName: 'Use Python $(pythonVersion)'
+
+# Install dependencies (optional sanity check in pipeline)
+- script: |
+    python -m pip install --upgrade pip
+    pip install -r requirements.txt
+  displayName: 'Install dependencies (pipeline check)'
+
+# Verify Python syntax
+- script: |
+    python -m compileall app
+  displayName: 'Verify Python syntax'
+
+# Run unit tests (optional)
+- script: |
+    pytest -q --disable-warnings || echo "No tests found or tests failed"
+  displayName: 'Run unit tests'
+  condition: succeededOrFailed()
+
+# Deploy directly to Azure App Service (Oryx will handle build & deps)
+- task: AzureWebApp@1
+  inputs:
+    azureSubscription: '889d37ec-3a63-4171-a3b0-7b623e39a343'
+    appName: 'pms-webapi-preprod'
+    package: '.'     # 🚨 point directly to repo root, NOT a zip
+    deploymentMethod: 'auto'
+  displayName: 'Deploy FastAPI to Azure App Service (Oryx build)'

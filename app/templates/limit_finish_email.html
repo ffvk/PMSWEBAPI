@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <!-- <meta charset="UTF-8"> -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Subscription Limit Finished</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f9f9f9;
+            margin: 0;
+            padding: 0;
+        }
+
+        .email-container {
+            max-width: 600px;
+            margin: 30px auto;
+            background-color: #ffffff;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .email-header {
+            background-color: #ffffff;
+            padding: 20px 30px;
+            text-align: center;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .email-header img {
+            max-width: 180px;
+            height: auto;
+        }
+
+        .email-body {
+            padding: 30px;
+            color: #333333;
+        }
+
+        .email-body p {
+            font-size: 16px;
+            line-height: 1.6;
+        }
+
+        .email-footer {
+            background-color: #f0f0f0;
+            text-align: center;
+            padding: 15px;
+            font-size: 13px;
+            color: #888888;
+        }
+
+        .action-button {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 12px 20px;
+            background-color: #4a90e2;
+            color: #ffffff;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+
+        .action-button:hover {
+            background-color: #3b78c4;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="email-container">
+        <!-- Header with Logo -->
+        <div class="email-header">
+            <img src="{{EMAIL_LOGO_URL}}" alt="Company Logo" />
+        </div>
+
+        <!-- Body -->
+        <div class="email-body">
+            <p>Dear <strong>{{ user_name }}</strong>,</p>
+            <p>We wanted to let you know that your subscription plan, <strong>{{ subscription_plan }}</strong>, has
+                reached its usage limit.</p>
+            <p>To continue enjoying our services without interruption, please consider upgrading your plan or renewing
+                your subscription.</p>
+            <!-- Uncomment the below line when you want to add a button -->
+            <!-- <a href="{{ upgrade_link }}" class="action-button">Upgrade Now</a> -->
+            <p>Best Regards,<br><strong>PMS Team</strong></p>
+        </div>
+
+        <!-- Footer -->
+        <div class="email-footer">
+            &copy; {{ current_year }} PMS. All rights reserved.<br>
+            123 Business Road, Bengaluru, India
+        </div>
+    </div>
+</body>
+
+</html>
